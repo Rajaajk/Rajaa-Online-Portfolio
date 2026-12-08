@@ -215,7 +215,7 @@
         /* ============ HERO ============ */
         .hero {
             width: 100%;
-            padding: 10rem 4rem 2rem; /* ✅ FIXED: Direct content padding */
+            padding: 10rem 4rem 2rem;
             background: 
                 linear-gradient(rgba(251, 246, 238, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(251, 246, 238, 0.03) 1px, transparent 1px),
@@ -253,7 +253,7 @@
         .hero-grid {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 0; /* ✅ FIXED: Removed horizontal padding to prevent double padding with .hero's 4rem */
+            padding: 0;
             display: grid;
             grid-template-columns: 1.2fr 1fr;
             gap: 60px;
@@ -1090,7 +1090,7 @@
                 z-index: 99;
             }
 
-            .hero { padding: 8rem 4rem 3rem; } /* ✅ FIXED for consistency */
+            .hero { padding: 8rem 4rem 3rem; }
             .hero-grid { grid-template-columns: 1fr; gap: 48px; }
             .hero-stats {
                 border-left: none;
@@ -1137,9 +1137,9 @@
 
         @media (max-width: 768px) {
             :root { --pad-lg: var(--pad-sm); }
-            .nav-wrap { padding: 12px 16px !important; gap: 0 !important; } /* ✅ FIXED: Matches reference */
-            .hero { padding: 6.5rem 20px 3rem !important; } /* ✅ FIXED: Matches reference */
-            .hero-grid { padding: 0; } /* ✅ FIXED: Removed horizontal padding to prevent double padding */
+            .nav-wrap { padding: 12px 16px !important; gap: 0 !important; }
+            .hero { padding: 6.5rem 20px 3rem !important; }
+            .hero-grid { padding: 0; }
             .hero h1 { font-size: clamp(2.5rem, 8vw, 3.2rem); }
             .hero-subtitle { font-size: 1.15rem; }
             .stat-number { font-size: 2.5rem; }
@@ -1220,7 +1220,7 @@
                     <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                 </div>
                 <div class="stat-content">
-                    <div class="stat-number">60+</div>
+                    <div class="stat-number">85+</div>
                     <div class="stat-label">Projects Tracked</div>
                 </div>
             </div>
@@ -1238,8 +1238,8 @@
                     <svg viewBox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                 </div>
                 <div class="stat-content">
-                    <div class="stat-number">20+</div>
-                    <div class="stat-label">Partner Integrations</div>
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Partner & API Integrations</div>
                 </div>
             </div>
             <div class="stat">
@@ -1370,15 +1370,15 @@
                     <svg viewBox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                 </div>
                 <h3 class="display-name">Open Banking</h3>
-                <p class="display-count">15+ Partner Integrations</p>
-                <p class="display-desc">Third-party API integrations, merchant onboarding portals, QR solutions, and campaign management systems. The connective tissue of the ecosystem.</p>
+                <p class="display-count">25+ Partner & API Integrations</p>
+                <p class="display-desc">Third-party API integrations, SQRC, Raast P2M/P2P, Takaful APIs, and bulk disbursement solutions. The connective tissue of the ecosystem.</p>
                 <div class="display-metrics">
-                    <div class="metric-pill"><span class="metric-pill-val">15+</span><span class="metric-pill-label">Partners</span></div>
-                    <div class="metric-pill"><span class="metric-pill-val">92%</span><span class="metric-pill-label">Live</span></div>
+                    <div class="metric-pill"><span class="metric-pill-val">25+</span><span class="metric-pill-label">Partners</span></div>
+                    <div class="metric-pill"><span class="metric-pill-val">95%</span><span class="metric-pill-label">Live</span></div>
                     <div class="metric-pill"><span class="metric-pill-val">24/7</span><span class="metric-pill-label">Uptime</span></div>
                 </div>
                 <div class="display-tags">
-                    <span>APIs</span><span>Partner Onboarding</span><span>QR</span><span>Campaigns</span>
+                    <span>APIs</span><span>SQRC</span><span>Raast</span><span>Takaful</span>
                 </div>
             </div>
 
@@ -1387,14 +1387,14 @@
                     <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
                 </div>
                 <h3 class="display-name">Consumer App</h3>
-                <p class="display-count">10+ Active Workstreams</p>
-                <p class="display-desc">Feature rollouts, biometric verification, NFC payments, AI assistants, complaint centers, and faith-based features.</p>
+                <p class="display-count">25+ Active Workstreams</p>
+                <p class="display-desc">Feature rollouts, BVS (Biometric Verification System), NFC Tap & Pay, AI assistants, monthly planners, and faith-based features (Zakat detection).</p>
                 <div class="display-metrics">
-                    <div class="metric-pill"><span class="metric-pill-val">10+</span><span class="metric-pill-label">Features</span></div>
+                    <div class="metric-pill"><span class="metric-pill-val">25+</span><span class="metric-pill-label">Features</span></div>
                     <div class="metric-pill"><span class="metric-pill-val">4.8★</span><span class="metric-pill-label">Rating</span></div>
                 </div>
                 <div class="display-tags">
-                    <span>Mobile</span><span>Biometrics</span><span>AI</span><span>UX</span>
+                    <span>Mobile</span><span>BVS</span><span>NFC</span><span>UX</span>
                 </div>
             </div>
 
@@ -1403,14 +1403,14 @@
                     <svg viewBox="0 0 24 24"><path d="M3 3h18v4H3zM5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M9 12h6M12 9v6"/></svg>
                 </div>
                 <h3 class="display-name">Merchant App</h3>
-                <p class="display-count">8+ Development Tracks</p>
-                <p class="display-desc">Merchant onboarding flows, till ID management, sales apps, soundbox devices, and specialized account types.</p>
+                <p class="display-count">15+ Development Tracks</p>
+                <p class="display-desc">Aik Tijarat onboarding, merchant financing (VIZPRO), Aik Khata, DQRC generation, soundbox devices, and specialized account types.</p>
                 <div class="display-metrics">
-                    <div class="metric-pill"><span class="metric-pill-val">8+</span><span class="metric-pill-label">Tracks</span></div>
+                    <div class="metric-pill"><span class="metric-pill-val">15+</span><span class="metric-pill-label">Tracks</span></div>
                     <div class="metric-pill"><span class="metric-pill-val">3x</span><span class="metric-pill-label">Growth</span></div>
                 </div>
                 <div class="display-tags">
-                    <span>Onboarding</span><span>Till ID</span><span>Soundbox</span><span>P2M</span>
+                    <span>Aik Tijarat</span><span>Financing</span><span>DQRC</span><span>P2M</span>
                 </div>
             </div>
 
@@ -1419,14 +1419,14 @@
                     <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M9 17h1m4 0h1"/></svg>
                 </div>
                 <h3 class="display-name">Corporate Client</h3>
-                <p class="display-count">12+ Client Projects</p>
-                <p class="display-desc">B2B portals, virtual accounts, takaful integrations, logistics platforms, and customized API solutions.</p>
+                <p class="display-count">15+ Client Projects</p>
+                <p class="display-desc">B2B portals, C4 payroll accounts, virtual accounts, Takaful integrations, and customized API solutions for enterprise clients.</p>
                 <div class="display-metrics">
-                    <div class="metric-pill"><span class="metric-pill-val">12+</span><span class="metric-pill-label">Clients</span></div>
+                    <div class="metric-pill"><span class="metric-pill-val">15+</span><span class="metric-pill-label">Clients</span></div>
                     <div class="metric-pill"><span class="metric-pill-val">100%</span><span class="metric-pill-label">Delivery</span></div>
                 </div>
                 <div class="display-tags">
-                    <span>B2B</span><span>Virtual Accounts</span><span>Takaful</span><span>VAPT</span>
+                    <span>B2B</span><span>Payroll</span><span>Takaful</span><span>VAPT</span>
                 </div>
             </div>
 
@@ -1435,14 +1435,14 @@
                     <svg viewBox="0 0 24 24"><path d="M4 7v10c0 1.1.9 2 2 2h12a2 2 0 002-2V7M4 7l8-4 8 4M4 7l8 4 8-4M12 11v8"/></svg>
                 </div>
                 <h3 class="display-name">Core Banking</h3>
-                <p class="display-count">6+ Infrastructure Projects</p>
-                <p class="display-desc">Card management systems, GL movements, data warehousing, DR site readiness, and cloud hosting frameworks. The backbone beneath every customer-facing feature.</p>
+                <p class="display-count">15+ Infrastructure Projects</p>
+                <p class="display-desc">Card management systems, GL movements, Raast settlement, data warehousing (ClickHouse), DR site readiness, and PCIDSS compliance.</p>
                 <div class="display-metrics">
-                    <div class="metric-pill"><span class="metric-pill-val">6+</span><span class="metric-pill-label">Projects</span></div>
+                    <div class="metric-pill"><span class="metric-pill-val">15+</span><span class="metric-pill-label">Projects</span></div>
                     <div class="metric-pill"><span class="metric-pill-val">99.9%</span><span class="metric-pill-label">Uptime</span></div>
                 </div>
                 <div class="display-tags">
-                    <span>Cards</span><span>Data Warehouse</span><span>DR Site</span><span>Cloud</span>
+                    <span>Cards</span><span>DWH</span><span>DR Site</span><span>PCIDSS</span>
                 </div>
             </div>
         </div>
@@ -1462,7 +1462,7 @@
 
     <div class="editorial-grid reveal">
         <div class="editorial-item odd">
-            <div class="ed-number">20+</div>
+            <div class="ed-number">25+</div>
             <div class="ed-connector"></div>
             <div class="ed-content">
                 <div class="ed-icon">
@@ -1475,66 +1475,66 @@
         </div>
 
         <div class="editorial-item even">
-            <div class="ed-number">15+</div>
+            <div class="ed-number">25+</div>
             <div class="ed-connector"></div>
             <div class="ed-content">
                 <div class="ed-icon">
                     <svg viewBox="0 0 24 24"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
                 </div>
                 <h3 class="ed-title">Feature Launches</h3>
-                <p class="ed-desc">Consumer-facing features, app updates, and notification systems.</p>
+                <p class="ed-desc">Consumer-facing features, app updates, BVS flows, and notification systems.</p>
                 <div class="ed-tags"><span>Mobile</span><span>UX</span><span>Release Mgmt</span></div>
             </div>
         </div>
 
         <div class="editorial-item odd">
-            <div class="ed-number">10+</div>
+            <div class="ed-number">15+</div>
             <div class="ed-connector"></div>
             <div class="ed-content">
                 <div class="ed-icon">
                     <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 </div>
                 <h3 class="ed-title">Security & Compliance</h3>
-                <p class="ed-desc">VAPT cycles, infosec signoffs, and security guideline rollouts.</p>
-                <div class="ed-tags"><span>VAPT</span><span>Infosec</span><span>Compliance</span></div>
+                <p class="ed-desc">VAPT cycles, infosec signoffs, FIDO, PCIDSS, and security guideline rollouts.</p>
+                <div class="ed-tags"><span>VAPT</span><span>Infosec</span><span>PCIDSS</span></div>
             </div>
         </div>
 
         <div class="editorial-item even">
-            <div class="ed-number">8+</div>
+            <div class="ed-number">12+</div>
             <div class="ed-connector"></div>
             <div class="ed-content">
                 <div class="ed-icon">
                     <svg viewBox="0 0 24 24"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
                 </div>
                 <h3 class="ed-title">Infrastructure</h3>
-                <p class="ed-desc">Cloud migration, DR readiness, network procurement, and hosting environments.</p>
+                <p class="ed-desc">Data center migration, DNS migration, cloud hosting, and DWH migration to ClickHouse.</p>
                 <div class="ed-tags"><span>Cloud</span><span>DR Readiness</span><span>DevOps</span></div>
             </div>
         </div>
 
         <div class="editorial-item odd">
-            <div class="ed-number">12+</div>
+            <div class="ed-number">15+</div>
             <div class="ed-connector"></div>
             <div class="ed-content">
                 <div class="ed-icon">
                     <svg viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5"/></svg>
                 </div>
                 <h3 class="ed-title">B2B Solutions</h3>
-                <p class="ed-desc">Corporate portals, merchant management, and customized reporting.</p>
+                <p class="ed-desc">Corporate portals, merchant management, Aik Pay portal enhancements, and customized reporting.</p>
                 <div class="ed-tags"><span>Portals</span><span>Reporting</span><span>Enterprise</span></div>
             </div>
         </div>
 
         <div class="editorial-item even">
-            <div class="ed-number">6+</div>
+            <div class="ed-number">10+</div>
             <div class="ed-connector"></div>
             <div class="ed-content">
                 <div class="ed-icon">
                     <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 </div>
                 <h3 class="ed-title">Strategic Initiatives</h3>
-                <p class="ed-desc">Digital transformation, financing products, and AI implementations.</p>
+                <p class="ed-desc">Digital transformation, device financing, credit scoring, and AI implementations.</p>
                 <div class="ed-tags"><span>Digital Transformation</span><span>AI</span><span>Financing</span></div>
             </div>
         </div>
@@ -1569,7 +1569,7 @@
         <button class="scroll-nav-btn prev" onclick="scrollTrack('deliveries', -1)">&#8249;</button>
         <div class="scroll-track" id="deliveries-track">
             <p class="linkedin-loading" style="padding:24px;">Loading LinkedIn posts...</p>
-</div>
+        </div>
         <button class="scroll-nav-btn next" onclick="scrollTrack('deliveries', 1)">&#8250;</button>
     </div>
 </section>
