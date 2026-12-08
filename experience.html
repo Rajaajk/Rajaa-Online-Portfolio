@@ -136,14 +136,141 @@
   .certs-section{background:var(--cream-2);padding:100px 0;z-index:1;position:relative;overflow:hidden}
   .certs-section::before{content:'';position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle, rgba(184,137,62,0.05), transparent 60%);border-radius:50%;}
   .certs-section::after{content:'';position:absolute;bottom:0;left:0;width:250px;height:250px;background:radial-gradient(circle, rgba(107,31,44,0.04), transparent 60%);border-radius:50%;}
-  .certs-scroll-container{overflow-x:auto;overflow-y:hidden;padding-bottom:16px;position:relative;scrollbar-width:thin;scrollbar-color:var(--maroon-light) transparent;-webkit-overflow-scrolling:touch;}
-  .certs-scroll-container::-webkit-scrollbar{height:6px}
-  .certs-scroll-container::-webkit-scrollbar-track{background:transparent}
-  .certs-scroll-container::-webkit-scrollbar-thumb{background:var(--maroon-light);border-radius:3px}
-  .certs-scroll-container::-webkit-scrollbar-thumb:hover{background:var(--maroon)}
-  .certs-grid{display:flex;gap:24px;min-width:max-content;padding:4px 4px 8px;}
-  .cert-card{width:420px;flex-shrink:0;background:var(--cream);padding:0;border-radius:16px;border:1px solid var(--line);transition:all .4s cubic-bezier(0.16,1,0.3,1);overflow:hidden;position:relative;}
-  .cert-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(107,31,44,0.1);border-color:var(--maroon-light);}
+  
+  .sort-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 32px;
+    padding: 0 12px;
+  }
+  .sort-dropdown {
+    padding: 10px 40px 10px 20px;
+    border-radius: 30px;
+    border: 1px solid var(--line);
+    background-color: var(--cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B1F2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+  }
+  .sort-dropdown:hover {
+    border-color: var(--maroon);
+    color: var(--maroon);
+  }
+  .sort-dropdown:focus {
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 3px rgba(107, 31, 44, 0.1);
+  }
+
+  .certs-scroll-wrapper { position: relative; }
+  .certs-scroll-wrapper::before,
+  .certs-scroll-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 16px;
+    width: 80px;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .certs-scroll-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, var(--cream-2) 30%, transparent);
+  }
+  .certs-scroll-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, var(--cream-2) 30%, transparent);
+  }
+  .certs-scroll-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 16px;
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: var(--maroon-light) transparent;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    cursor: grab;
+  }
+  .certs-scroll-container:active { cursor: grabbing; }
+  .certs-scroll-container::-webkit-scrollbar { height: 6px; }
+  .certs-scroll-container::-webkit-scrollbar-track { background: transparent; }
+  .certs-scroll-container::-webkit-scrollbar-thumb { background: var(--maroon-light); border-radius: 3px; }
+  .certs-scroll-container::-webkit-scrollbar-thumb:hover { background: var(--maroon); }
+  
+  .certs-grid {
+    display: flex;
+    gap: 24px;
+    min-width: max-content;
+    padding: 4px 12px 8px 12px;
+  }
+  
+  .cert-card {
+    width: 400px;
+    flex-shrink: 0;
+    background: var(--cream);
+    padding: 0;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    transition: all .4s cubic-bezier(0.16,1,0.3,1);
+    overflow: hidden;
+    position: relative;
+    scroll-snap-align: start;
+  }
+  .cert-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px rgba(107,31,44,0.12);
+    border-color: var(--maroon-light);
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--maroon);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 8px 24px rgba(107,31,44,0.12);
+    transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    opacity: 0;
+  }
+  .certs-scroll-wrapper:hover .carousel-btn { opacity: 1; }
+  .carousel-btn:hover { 
+    background: var(--maroon); 
+    color: var(--cream); 
+    border-color: var(--maroon); 
+    transform: translateY(-50%) scale(1.1); 
+  }
+  .carousel-btn.prev { left: 10px; }
+  .carousel-btn.next { right: 10px; }
+  .carousel-btn svg { width: 20px; height: 20px; stroke-width: 2.5; }
+  .carousel-btn:disabled { 
+    opacity: 0.2; 
+    cursor: not-allowed; 
+    pointer-events: none; 
+    background: var(--cream-2);
+    color: var(--ink-soft);
+    border-color: var(--line);
+  }
+
   .cert-preview{width:100%;height:180px;background:linear-gradient(135deg, var(--cream-3), var(--cream-2));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer;}
   .cert-preview::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg, rgba(107,31,44,0.03), rgba(184,137,62,0.03));}
   .cert-preview-img{max-width:85%;max-height:85%;object-fit:contain;transition:transform .4s;border-radius:4px;box-shadow:0 4px 20px rgba(0,0,0,0.1);}
@@ -223,7 +350,11 @@
     .stat-item{padding:28px 20px;border-bottom:1px solid rgba(251,246,238,0.1)}
     .stat-item:last-child{border-bottom:none}
     .stat-number{font-size:48px}
-    .cert-card{width:300px}
+    .cert-card { width: 320px; }
+    .carousel-btn { display: none; }
+    .certs-scroll-wrapper::before, .certs-scroll-wrapper::after { width: 40px; }
+    .certs-grid { padding: 4px 16px 8px 16px; }
+    .sort-wrapper { justify-content: center; margin-bottom: 24px; }
     .modal-box{max-width:100%}
     .cert-modal-overlay{padding:20px}
     .deco-graphic{display:none}
@@ -297,7 +428,7 @@
     <div class="section-head reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;text-align:left">
       <div>
         <div class="eyebrow left">The Trajectory</div>
-        <h2 style="text-align:left">Each role built <em>on the last.</em></h2>
+        <h2 style="text-align:left">Each role built <em>on the9 last.</em></h2>
         <p style="margin:0;max-width:none;text-align:left">A unique intersection of product thinking, customer obsession, and creative execution.</p>
       </div>
       <div class="trajectory-graphic" style="width:100%;height:380px;position:relative">
@@ -442,7 +573,7 @@
   </div>
 </section>
 
-<!-- CERTIFICATIONS -->
+<!-- CERTIFICATIONS (DYNAMICALLY POPULATED) -->
 <section class="certs-section">
   <div class="container">
     <div class="section-head reveal">
@@ -451,263 +582,31 @@
       <p>Professional milestones, academic achievements, and recognition from industry leaders.</p>
     </div>
 
-    <div class="certs-scroll-container">
-      <div class="certs-grid">
+    <div class="sort-wrapper reveal">
+      <select class="sort-dropdown" id="certSort">
+        <option value="latest">Latest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="alpha-asc">Alphabetical (A-Z)</option>
+      </select>
+    </div>
 
-        <!-- 1. Appraisal Letter — ID: 17l3tXXg2-rFtXycK_eLHyUMEVxlsAnYR -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=17l3tXXg2-rFtXycK_eLHyUMEVxlsAnYR&sz=w1000" alt="Appraisal Letter" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Zindigi · Performance Review</span>
-            <h4 class="cert-title">Appraisal Letter — 2024</h4>
-            <p class="cert-desc">Performance appraisal recognising excellence, impact, and growth across 8 departments at Zindigi by JS Bank.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/17l3tXXg2-rFtXycK_eLHyUMEVxlsAnYR/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
+    <div class="certs-scroll-wrapper">
+      <button class="carousel-btn prev" id="certPrev" aria-label="Previous certificates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      
+      <div class="certs-scroll-container">
+        <div class="certs-grid" id="certsGrid">
+          <!-- Certificates will be injected here automatically by JavaScript -->
+          <div class="cert-card reveal" style="width: 400px; flex-shrink: 0; padding: 40px; text-align: center; color: var(--ink-soft); font-style: italic;">
+            Loading certifications...
           </div>
         </div>
-
-        <!-- 2. Bonus Letter — ID: 1oxZWBDsf3c5v1JT9BbdPnwBD0AL51QgC -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=1oxZWBDsf3c5v1JT9BbdPnwBD0AL51QgC&sz=w1000" alt="Bonus Letter" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Zindigi · Recognition</span>
-            <h4 class="cert-title">Bonus Letter — 2024</h4>
-            <p class="cert-desc">Official bonus letter acknowledging outstanding performance and contributions at Zindigi by JS Bank.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/1oxZWBDsf3c5v1JT9BbdPnwBD0AL51QgC/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Promotion Letter — ID: 1GtN7FAtPpiRTBZNwIP181hQ_ioifToBr -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=1GtN7FAtPpiRTBZNwIP181hQ_ioifToBr&sz=w1000" alt="Promotion Letter" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Zindigi · Career Advancement</span>
-            <h4 class="cert-title">Promotion Letter — 2024</h4>
-            <p class="cert-desc">Official promotion letter documenting role advancement and increased responsibilities at Zindigi by JS Bank.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/1GtN7FAtPpiRTBZNwIP181hQ_ioifToBr/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Recommendation Letter — ID: 1cpnM3YKOM_1EolgHk0oGr_HcQmSpictt -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=1cpnM3YKOM_1EolgHk0oGr_HcQmSpictt&sz=w1000" alt="Recommendation Letter" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Zindigi · Leadership Endorsement</span>
-            <h4 class="cert-title">Recommendation Letter</h4>
-            <p class="cert-desc">Leadership recommendation endorsing outstanding contributions, initiative, and cross-functional impact.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/1cpnM3YKOM_1EolgHk0oGr_HcQmSpictt/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Product Analytics — ID: 1_pDY43gHED5xz3kZC810CuKh2ndKrqdl -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=1_pDY43gHED5xz3kZC810CuKh2ndKrqdl&sz=w1000" alt="Product Analytics Certificate" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Professional Certificate</span>
-            <h4 class="cert-title">Product Analytics Micro-Certification</h4>
-            <p class="cert-desc">Issued by Product School.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/1_pDY43gHED5xz3kZC810CuKh2ndKrqdl/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. SBP NIBAF — ID: 14VxiTT6NaTHcQWXiXIMBVIq76kL8Afid -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=14VxiTT6NaTHcQWXiXIMBVIq76kL8Afid&sz=w1000" alt="SBP NIBAF Certificate" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Regulatory Training</span>
-            <h4 class="cert-title">SBP Regulatory Framework</h4>
-            <p class="cert-desc">NIBAF Certification on Banking Policy.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/14VxiTT6NaTHcQWXiXIMBVIq76kL8Afid/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7. Internship Certificate (Muasa) — ID: 1BH7-wBicKgJvDs7Up8UORu0jzj4sTwcy -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=1BH7-wBicKgJvDs7Up8UORu0jzj4sTwcy&sz=w1000" alt="Muasa Solutions Internship Certificate" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Internship</span>
-            <h4 class="cert-title">Muasa Solutions Certificate</h4>
-            <p class="cert-desc">Completion of internship program at Muasa Solutions.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/1BH7-wBicKgJvDs7Up8UORu0jzj4sTwcy/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 8. American Film Showcase 2022 — ID: 1CveSd7m7pBOzF00pxh6ka7PFTqcc_zxi -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=1CveSd7m7pBOzF00pxh6ka7PFTqcc_zxi&sz=w1000" alt="American Film Showcase 2022" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Film Training · 2022</span>
-            <h4 class="cert-title">American Film Showcase</h4>
-            <p class="cert-desc">A Practical Guide for Creating Short Films — workshop certification.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/1CveSd7m7pBOzF00pxh6ka7PFTqcc_zxi/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 9. U.S. Embassy BookBus Digital Bootcamp — ID: 1m7IRUDp28gYMVvrO8XHZXbThJcIkKMsR -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=1m7IRUDp28gYMVvrO8XHZXbThJcIkKMsR&sz=w1000" alt="U.S. Embassy BookBus Digital Bootcamp" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Digital Skills · U.S. Embassy</span>
-            <h4 class="cert-title">BookBus Digital Bootcamp</h4>
-            <p class="cert-desc">Essential Skills for Social Media — U.S. Embassy programme certification.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/1m7IRUDp28gYMVvrO8XHZXbThJcIkKMsR/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 10. Fundamentals of Screenwriting — ID: 1o0nObZG3EAGnEHrcwUAEYT3tKF2ULDM7 -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=1o0nObZG3EAGnEHrcwUAEYT3tKF2ULDM7&sz=w1000" alt="Fundamentals of Screenwriting" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Media Training</span>
-            <h4 class="cert-title">Fundamentals of Screenwriting</h4>
-            <p class="cert-desc">Hamza Baig Screenwriting Workshop — creative writing and storytelling certification.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/1o0nObZG3EAGnEHrcwUAEYT3tKF2ULDM7/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 11. Lights Camera Action VFX Workshop — ID: 1YhKnmdA7PXwesbryCYhpEIbTA15eu9EA -->
-        <div class="cert-card reveal">
-          <div class="cert-preview" onclick="openCertModal(this)">
-            <img class="cert-preview-img" src="https://drive.google.com/thumbnail?id=1YhKnmdA7PXwesbryCYhpEIbTA15eu9EA&sz=w1000" alt="Lights Camera Action VFX Workshop" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
-            <div class="cert-preview-overlay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Click to Enlarge</span>
-            </div>
-          </div>
-          <div class="cert-body">
-            <span class="cert-type">Media Workshop</span>
-            <h4 class="cert-title">Lights, Camera, Action</h4>
-            <p class="cert-desc">Online VFX Workshop — visual effects and film production certification.</p>
-            <div class="cert-actions">
-              <a href="https://drive.google.com/file/d/1YhKnmdA7PXwesbryCYhpEIbTA15eu9EA/view" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
-              <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
       </div>
+
+      <button class="carousel-btn next" id="certNext" aria-label="Next certificates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -774,6 +673,183 @@
 </footer>
 
 <script>
+  // ==========================================
+  // AUTOMATIC CERTIFICATE LOADER (Apps Script)
+  // ==========================================
+  const CERTS_API_URL = 'https://script.google.com/macros/s/AKfycbxQ_HitSFvMvr4hJb_0foBerdsdkGV-Z1H2SDjkFYhTaIN3aae2yTdvPNmoy14c90l8/exec'; // <-- PASTE YOUR WEB APP URL HERE
+  const CACHE_KEY = 'rajaa_certs_cache';
+  const CACHE_TTL = 60 * 60 * 1000; // 1 hour in milliseconds
+
+  async function loadCertificates() {
+    const grid = document.getElementById('certsGrid');
+    if (!grid) return;
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && (Date.now() - cached.timestamp < CACHE_TTL)) {
+        renderCerts(cached.data);
+        refreshInBackground();
+        return;
+      }
+    } catch (e) { /* ignore cache errors */ }
+
+    try {
+      const res = await fetch(CERTS_API_URL, { cache: 'no-store' });
+      const json = await res.json();
+
+      if (!json.success) throw new Error(json.error || 'API returned failure');
+
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        timestamp: Date.now(),
+        data: json.data
+      }));
+
+      renderCerts(json.data);
+    } catch (err) {
+      console.error('Certificate load failed:', err);
+      grid.innerHTML = '<div style="padding:40px;color:var(--maroon);font-style:italic;">Unable to load certifications right now. Please refresh the page.</div>';
+    }
+  }
+
+  function refreshInBackground() {
+    fetch(CERTS_API_URL, { cache: 'no-store' })
+      .then(r => r.json())
+      .then(json => {
+        if (json.success) {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({
+            timestamp: Date.now(),
+            data: json.data
+          }));
+        }
+      })
+      .catch(() => { /* silent fail */ });
+  }
+
+  function inferCategory(type, title) {
+    const lower = (type + ' ' + title).toLowerCase();
+    if (lower.includes('zindigi') || lower.includes('bank') || lower.includes('sbp') || lower.includes('nibaf') || lower.includes('fintech')) return 'fintech';
+    if (lower.includes('film') || lower.includes('media') || lower.includes('vfx') || lower.includes('screenwriting') || lower.includes('bookbus')) return 'media';
+    return 'professional';
+  }
+
+  function formatDate(isoString) {
+    try {
+      const d = new Date(isoString);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    } catch {
+      return '2024-01';
+    }
+  }
+
+  function renderCerts(certs) {
+    const grid = document.getElementById('certsGrid');
+    grid.innerHTML = '';
+
+    if (!certs || certs.length === 0) {
+      grid.innerHTML = '<div style="padding:40px;color:var(--ink-soft);font-style:italic;">No certifications yet.</div>';
+      return;
+    }
+
+    certs.forEach(file => {
+      const category = inferCategory(file.type, file.title);
+      const dateStr = formatDate(file.createdTime);
+
+      const card = document.createElement('div');
+      card.className = 'cert-card reveal';
+      card.dataset.category = category;
+      card.dataset.date = dateStr;
+      
+      card.innerHTML = `
+        <div class="cert-preview" onclick="openCertModal(this)">
+          <img class="cert-preview-img" src="${file.thumbnailUrl}" alt="${escapeHtml(file.title)}" loading="lazy" onerror="this.src='https://placehold.co/400x250/6B1F2C/FBF6EE?text=Certificate+Preview';this.onerror=null;">
+          <div class="cert-preview-overlay">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Click to Enlarge</span>
+          </div>
+        </div>
+        <div class="cert-body">
+          <span class="cert-type">${escapeHtml(file.type)}</span>
+          <h4 class="cert-title">${escapeHtml(file.title)}</h4>
+          <p class="cert-desc">${escapeHtml(file.desc)}</p>
+          <div class="cert-actions">
+            <a href="${file.viewUrl}" target="_blank" rel="noopener noreferrer" class="cert-link">View Document</a>
+            <button class="cert-view-btn" onclick="openCertModal(this.closest('.cert-card').querySelector('.cert-preview'))">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Preview
+            </button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+      setTimeout(() => card.classList.add('in'), 50);
+    });
+
+    initCarouselAndSort();
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+  function initCarouselAndSort() {
+    const container = document.querySelector('.certs-scroll-container');
+    if (!container) return;
+    
+    const prevBtn = document.getElementById('certPrev');
+    const nextBtn = document.getElementById('certNext');
+    const sortDropdown = document.getElementById('certSort');
+    const grid = document.querySelector('.certs-grid');
+
+    const updateButtons = () => {
+      if(!prevBtn || !nextBtn) return;
+      prevBtn.disabled = container.scrollLeft <= 20;
+      nextBtn.disabled = container.scrollLeft >= (container.scrollWidth - container.clientWidth - 20);
+    };
+
+    if(prevBtn && nextBtn) {
+      prevBtn.onclick = () => container.scrollBy({ left: -424, behavior: 'smooth' });
+      nextBtn.onclick = () => container.scrollBy({ left: 424, behavior: 'smooth' });
+      container.addEventListener('scroll', updateButtons, { passive: true });
+      window.addEventListener('resize', updateButtons);
+      setTimeout(updateButtons, 100);
+    }
+
+    if(sortDropdown) {
+      const newSort = sortDropdown.cloneNode(true);
+      sortDropdown.parentNode.replaceChild(newSort, sortDropdown);
+      
+      newSort.addEventListener('change', (e) => {
+        const sortValue = e.target.value;
+        const cards = Array.from(grid.querySelectorAll('.cert-card'));
+        
+        cards.sort((a, b) => {
+          if (sortValue === 'latest') {
+            return new Date(b.dataset.date) - new Date(a.dataset.date);
+          } else if (sortValue === 'oldest') {
+            return new Date(a.dataset.date) - new Date(b.dataset.date);
+          } else if (sortValue === 'alpha-asc') {
+            return a.querySelector('.cert-title').textContent.localeCompare(b.querySelector('.cert-title').textContent);
+          }
+          return 0;
+        });
+
+        grid.innerHTML = '';
+        cards.forEach(card => {
+          grid.appendChild(card);
+          card.classList.add('in');
+        });
+
+        container.scrollLeft = 0;
+        setTimeout(updateButtons, 50);
+      });
+    }
+  }
+
+  // ==========================================
+  // EXISTING UI SCRIPTS
+  // ==========================================
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
@@ -872,6 +948,36 @@
       if(!toggle.contains(e.target) && !links.contains(e.target)) closeMenu();
     });
   })();
+
+  // Carousel drag logic
+  (function(){
+    const container = document.querySelector('.certs-scroll-container');
+    if(!container) return;
+    
+    let isDown = false, startX, scrollLeft, hasDragged = false;
+
+    container.addEventListener('mousedown', (e) => {
+      isDown = true; hasDragged = false; startX = e.pageX; scrollLeft = container.scrollLeft;
+      container.style.cursor = 'grabbing';
+    });
+    container.addEventListener('mousemove', (e) => {
+      if (!isDown) return; e.preventDefault();
+      const walk = e.pageX - startX;
+      if (Math.abs(walk) > 5) hasDragged = true;
+      container.scrollLeft = scrollLeft - walk * 1.5;
+    });
+    container.addEventListener('mouseup', () => { isDown = false; container.style.cursor = 'grab'; });
+    container.addEventListener('mouseleave', () => { isDown = false; container.style.cursor = 'grab'; });
+    container.addEventListener('click', (e) => {
+      if (hasDragged) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', () => {
+    loadCertificates();
+    initCarouselAndSort();
+  });
 </script>
 </body>
 </html>
